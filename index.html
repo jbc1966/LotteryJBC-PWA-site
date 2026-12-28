@@ -28,7 +28,7 @@
     <p>Lotería JBC está cifrada. Introduce tu clave personal para abrirla en este dispositivo.</p>
     <form id="unlockForm">
       <label for="accessKey">Clave de acceso</label>
-      <input id="accessKey" type="password" autocomplete="current-password" required autofocus>
+      <input id="accessKey" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required autofocus>
       <button type="submit">Abrir app</button>
     </form>
     <p id="error" role="alert"></p>
@@ -45,7 +45,7 @@
       button.disabled = true;
       error.textContent = "";
       try {
-        const response = await fetch("payload.json?version=23fc2749b23b", { cache: "no-store" });
+        const response = await fetch("payload.json?version=d6968308bbf9", { cache: "no-store" });
         if (!response.ok) throw new Error("No se pudo descargar la app cifrada.");
         const payload = await response.json();
         const keyMaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(accessKey), "PBKDF2", false, ["deriveKey"]);
